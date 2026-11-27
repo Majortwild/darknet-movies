@@ -3,589 +3,740 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Darknet Movies — SHOWBOX App &amp; Darknet X Web Official Hub</title>
-  <meta name="description" content="Download SHOWBOX Android &amp; Smart TV App (v1.3.66 Holiday Cinema Edition) or stream instantly on Darknet X Web. Ad-free 720p/1080p/4K movies, series, Live TV, and offline downloads." />
-  <meta property="og:title" content="SHOWBOX &amp; Darknet X — Stream Everything in HD &amp; 4K" />
-  <meta property="og:description" content="Official hub for the SHOWBOX Android/Smart TV App and Darknet X Web streaming platform." />
+  <title>Darknet Movies — SHOWBOX App &amp; Darknet X Web</title>
+  <meta name="description" content="Official destination for Darknet Movies: stream ad-free HD and 4K movies, television series, and Live TV on Darknet X Web or the native SHOWBOX app for Android and Smart TV." />
+  <meta property="og:title" content="Darknet Movies — SHOWBOX App &amp; Darknet X Web" />
+  <meta property="og:description" content="Ad-free 720p, 1080p, and 4K streaming across Android phones, tablets, Smart TVs, and modern web browsers." />
   <meta property="og:image" content="assets/splash_christmas_landscape.jpg" />
   <link rel="icon" type="image/png" href="assets/showbox_app_icon_christmas.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090f;
-      --surface: #111622;
-      --surface-2: #171e2e;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #07090e;
+      --surface: #0e121b;
+      --surface-elevated: #141a26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --red: #e50914;
-      --red-soft: rgba(229, 9, 20, 0.18);
-      --gold: #fbbf24;
-      --gold-soft: rgba(251, 191, 36, 0.16);
-      --cyan: #22d3ee;
-      --green: #34d399;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb0;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --gold: #e5b869;
+      --emerald: #34d399;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Ambient Cinema Glow */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(229, 9, 20, 0.22), transparent 65%),
-        radial-gradient(ellipse 55% 45% at 90% 95%, rgba(251, 191, 36, 0.10), transparent 60%);
+        radial-gradient(ellipse 70% 42% at 50% -12%, rgba(225, 29, 72, 0.14), transparent 65%),
+        radial-gradient(ellipse 45% 35% at 88% 92%, rgba(229, 184, 105, 0.06), transparent 65%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Festive Snow & Garland Layers */
-    #gh-snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    #gh-garland {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 28px;
-      pointer-events: none;
-      z-index: 55;
-      overflow: hidden;
-    }
-    #gh-garland svg { width: 100%; height: 28px; display: block; }
-    .gh-bulb { animation: ghTwinkle 2.8s ease-in-out infinite; }
-    .gh-bulb:nth-child(2n) { animation-delay: 0.7s; }
-    .gh-bulb:nth-child(3n) { animation-delay: 1.4s; }
-    @keyframes ghTwinkle {
-      0%, 100% { opacity: 0.55; filter: drop-shadow(0 0 3px rgba(255, 206, 84, 0.5)); }
-      50%      { opacity: 1;    filter: drop-shadow(0 0 8px rgba(255, 214, 102, 0.95)); }
-    }
-
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
       position: relative;
-      z-index: 2;
+      z-index: 1;
     }
 
-    /* Navbar */
+    /* Icon Sizing Helpers */
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 22px; height: 22px; }
+
+    /* Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(7, 9, 15, 0.84);
-      backdrop-filter: blur(18px);
+      z-index: 40;
+      background: rgba(7, 9, 14, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      height: 70px;
+      gap: 20px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
     }
 
     .brand img {
-      height: 38px;
+      height: 34px;
       width: auto;
       object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 28px;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: color 150ms ease;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 160ms ease;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-actions {
+    .nav-cta {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       padding: 11px 20px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease, color 160ms ease;
+      white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #e50914 0%, #b91c1c 100%);
-      color: #fff;
-      box-shadow: 0 8px 26px -4px rgba(229, 9, 20, 0.55);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 24px -6px rgba(225, 29, 72, 0.5);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #09090b;
-      box-shadow: 0 8px 26px -4px rgba(245, 158, 11, 0.45);
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 14.5px;
+      border-radius: 12px;
     }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
 
-    /* Hero */
+    /* Hero Section */
     .hero {
-      padding: 64px 0 44px;
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 36px;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
       align-items: center;
     }
 
-    .pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a;
+      border: 1px solid rgba(229, 184, 105, 0.28);
+      background: rgba(229, 184, 105, 0.07);
+      color: var(--gold);
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
 
     h1 {
-      font-size: clamp(2rem, 4.4vw, 3.35rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      font-size: clamp(2.15rem, 4.2vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      margin-bottom: 18px;
     }
 
-    .grad-text {
-      background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #f87171 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    h1 span {
+      color: var(--text-secondary);
+      font-weight: 600;
     }
 
-    .hero-sub {
-      color: var(--muted);
+    .hero-desc {
       font-size: 16px;
-      max-width: 560px;
-      margin-bottom: 26px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 30px;
     }
 
-    .hero-ctas {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
-    .hero-meta {
+    .hero-trust {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
       font-size: 13px;
-      color: #cbd5e1;
+      color: var(--muted);
     }
-    .hero-meta span {
+
+    .trust-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
+    .trust-item .ico { color: var(--emerald); }
 
-    .hero-visual {
-      position: relative;
-      border-radius: 24px;
+    /* Showcase Frame */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      box-shadow: 0 28px 70px -12px rgba(0, 0, 0, 0.85), 0 0 40px -8px rgba(229, 9, 20, 0.35);
-      background: #14070b;
+      box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.8);
     }
 
-    .hero-visual img.banner {
-      width: 100%;
-      display: block;
+    .hero-media {
+      position: relative;
       aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0b0e15;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(14, 18, 27, 0.96) 100%);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-identity img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
       object-fit: cover;
     }
 
-    .hero-visual-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 45%, rgba(7, 9, 15, 0.92) 100%);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 18px 20px;
-      gap: 12px;
+    .app-identity-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .hero-app-badge {
-      display: flex;
+    .app-identity-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .verified-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--emerald);
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
-    .hero-app-badge img {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    /* Section Styling */
+    section.block {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Sections */
-    section {
-      padding: 46px 0;
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 42px;
     }
 
-    .section-head {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 34px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
       margin-bottom: 10px;
     }
 
-    .section-head p {
-      color: var(--muted);
-      font-size: 15px;
+    .section-header h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 12px;
     }
 
-    /* Two-Platform Cards */
+    .section-header p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Platform Cards */
     .platform-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
-    .card {
-      background: linear-gradient(155deg, rgba(20, 27, 42, 0.92) 0%, rgba(12, 16, 26, 0.96) 100%);
+    .surface-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 18px 46px -12px rgba(0, 0, 0, 0.7);
+      border-radius: var(--radius-lg);
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: border-color 180ms ease;
     }
 
-    .card-featured {
-      border-color: rgba(251, 191, 36, 0.35);
-      box-shadow: 0 18px 46px -12px rgba(0, 0, 0, 0.75), 0 0 32px -10px rgba(229, 9, 20, 0.25);
+    .surface-card:hover {
+      border-color: var(--border-strong);
     }
 
-    .card-tag {
-      display: inline-flex;
+    .card-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      width: fit-content;
+      justify-content: center;
+      color: var(--text);
+      margin-bottom: 20px;
     }
-    .tag-red { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(229, 9, 20, 0.35); }
-    .tag-cyan { background: rgba(34, 211, 238, 0.14); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.32); }
 
-    .card h3 {
-      font-size: 1.45rem;
-      font-weight: 800;
+    .card-icon-wrap.accent {
+      background: rgba(225, 29, 72, 0.12);
+      border-color: rgba(225, 29, 72, 0.3);
+      color: #fb7185;
+    }
+
+    .surface-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
 
-    .card p.lead {
-      color: var(--muted);
+    .surface-card .lead {
       font-size: 14.5px;
-      margin-bottom: 18px;
+      color: var(--muted);
+      margin-bottom: 22px;
     }
 
-    .check-list {
+    .spec-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 28px;
     }
 
-    .check-list li {
-      font-size: 14px;
-      color: #e2e8f0;
+    .spec-list li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
     }
 
-    .check-list li::before {
-      content: '✓';
-      color: var(--green);
-      font-weight: 900;
-      flex-shrink: 0;
+    .spec-list .ico {
+      margin-top: 3px;
+      color: var(--emerald);
     }
 
-    /* Feature Grid */
-    .features-grid {
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Capability Grid */
+    .cap-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
 
-    .feat-box {
-      background: rgba(17, 22, 34, 0.85);
+    .cap-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      transition: border-color 160ms ease, transform 160ms ease;
-    }
-    .feat-box:hover {
-      border-color: rgba(251, 191, 36, 0.35);
-      transform: translateY(-2px);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: border-color 160ms ease, background 160ms ease;
     }
 
-    .feat-icon {
-      font-size: 26px;
-      margin-bottom: 10px;
-      display: inline-block;
+    .cap-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
     }
 
-    .feat-box h4 {
-      font-size: 16px;
+    .cap-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .cap-card h4 {
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      letter-spacing: -0.01em;
     }
 
-    .feat-box p {
+    .cap-card p {
       font-size: 13.5px;
       color: var(--muted);
     }
 
-    /* Download & Checksum Box */
-    .dl-panel {
-      background: linear-gradient(135deg, rgba(153, 27, 27, 0.25) 0%, rgba(17, 22, 34, 0.96) 60%);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 24px;
-      padding: 32px;
+    /* Download & Verification Panel */
+    .download-shell {
+      background: linear-gradient(145deg, rgba(20, 26, 38, 0.96) 0%, rgba(14, 18, 27, 0.98) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px;
     }
 
-    .dl-grid {
+    .download-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
       align-items: center;
     }
 
-    .specs-row {
+    .meta-table {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin: 20px 0;
+      margin: 24px 0 20px;
     }
 
-    .spec-pill {
-      background: rgba(7, 9, 15, 0.65);
+    .meta-cell {
+      background: rgba(7, 9, 14, 0.65);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 13px 14px;
     }
-    .spec-pill small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .spec-pill strong { font-size: 14px; color: #fff; }
 
-    .sha-box {
+    .meta-cell span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-cell strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .checksum-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(7, 9, 15, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 9, 14, 0.85);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: #fde68a;
+      color: var(--text-secondary);
       overflow-x: auto;
     }
 
-    .copy-btn {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .checksum-label {
+      color: var(--muted);
+      margin-right: 6px;
+      user-select: none;
     }
-    .copy-btn:hover { background: rgba(251, 191, 36, 0.25); color: #fde68a; }
 
-    /* Steps */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 150ms ease;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .download-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .download-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* Install Steps */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .step-card {
-      background: rgba(17, 22, 34, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-    }
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--red-soft);
-      border: 1px solid rgba(229, 9, 20, 0.45);
-      color: #fca5a5;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    /* Floating Santa Gift Bag */
-    #gh-gift-btn {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 48;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      background: radial-gradient(circle at 35% 30%, rgba(185, 28, 28, 0.92), rgba(24, 10, 16, 0.96));
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 20px rgba(251, 191, 36, 0.3);
-      padding: 5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: ghBob 3.4s ease-in-out infinite;
-    }
-    #gh-gift-btn img { width: 100%; height: 100%; object-fit: contain; }
-    @keyframes ghBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 56px;
-      color: var(--muted);
-      font-size: 13.5px;
-      text-align: center;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       gap: 20px;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .step-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      color: #fb7185;
+      font-size: 13px;
+      font-weight: 700;
       margin-bottom: 16px;
     }
-    .footer-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
-    .footer-links a:hover { color: var(--gold); }
 
-    @media (max-width: 920px) {
-      .hero-grid, .platform-grid, .dl-grid { grid-template-columns: 1fr; }
-      .features-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .specs-row { grid-template-columns: repeat(2, 1fr); }
+    .step-item h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .step-item code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+    .footer-nav a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .platform-grid,
+      .download-grid { grid-template-columns: 1fr; }
+      .cap-grid,
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .meta-table { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
 
-    @media (max-width: 600px) {
-      .features-grid, .steps-grid { grid-template-columns: 1fr; }
-      .hero { padding: 38px 0 28px; }
-      .dl-panel, .card { padding: 20px; }
-      .btn { width: 100%; }
-      .nav-actions .btn { width: auto; padding: 8px 14px; font-size: 13px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #gh-snow-canvas { display: none; }
-      .gh-bulb, #gh-gift-btn { animation: none; }
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 48px 0 44px; }
+      section.block { padding: 48px 0; }
+      .cap-grid,
+      .steps-grid { grid-template-columns: 1fr; }
+      .surface-card,
+      .download-shell { padding: 22px; }
+      .brand-divider,
+      .brand-sub { display: none; }
+      .hero-actions .btn,
+      .card-actions .btn { width: 100%; }
+      .nav-cta .btn { padding: 8px 13px; font-size: 12.5px; }
     }
   </style>
 </head>
 <body>
-  <!-- Warm Golden Edison Fairy Lights Garland -->
-  <div id="gh-garland" aria-hidden="true"></div>
-  <!-- Hardware-Accelerated Parallax Snowfall -->
-  <canvas id="gh-snow-canvas" aria-hidden="true"></canvas>
-
   <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img id="nav-brand-logo" src="assets/showbox_logo_christmas.png" alt="SHOWBOX & Darknet X" />
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="Darknet Movies Home">
+        <img src="assets/showbox_logo.png" alt="SHOWBOX" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Darknet Movies</span>
       </a>
-      <nav class="nav-links">
-        <a href="#platforms">App &amp; Website</a>
-        <a href="#features">Features</a>
-        <a href="#download">Download APK</a>
-        <a href="#install">Install Guide</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#platforms">Platforms</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#download">Download</a>
+        <a href="#setup">Setup Guide</a>
       </nav>
-      <div class="nav-actions">
-        <a class="btn btn-ghost" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">Watch Web</a>
-        <a class="btn btn-primary" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">Download APK</a>
+
+      <div class="nav-cta">
+        <a class="btn btn-secondary" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Web App</span>
+        </a>
+        <a class="btn btn-primary" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download APK</span>
+        </a>
       </div>
     </div>
   </header>
@@ -595,181 +746,279 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="pill" id="holiday-pill">🎄 Holiday Cinema Edition · v1.3.66 Live</div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>SHOWBOX v1.3.66 &middot; Android, Smart TV &amp; Web</span>
+          </div>
           <h1>
-            Stream Everything on <span class="grad-text">SHOWBOX App &amp; Darknet X Web</span>
+            Cinema-Grade Streaming Across Every Screen. <span>Zero Ads.</span>
           </h1>
-          <p class="hero-sub">
-            One unified entertainment ecosystem for Android phones, tablets, Smart TVs, and any web browser. Watch ad-free <strong>720p, 1080p &amp; 4K</strong> movies, TV series, and Live TV with zero buffering, instant D-pad Smart TV controls, and offline downloads.
+          <p class="hero-desc">
+            Darknet Movies brings together the native <strong>SHOWBOX</strong> application for Android and Smart TV with the instant-access <strong>Darknet X</strong> web portal. Stream 720p, 1080p, and 4K movies, series, and Live TV with hardware playback and direct CDN delivery.
           </p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">
-              ⬇️ Download SHOWBOX APK (v1.3.66)
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download SHOWBOX APK</span>
             </a>
-            <a class="btn btn-gold" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">
-              🌐 Open Darknet X Website
-            </a>
-            <a class="btn btn-ghost" href="https://showbox.darknet.com.ng/" target="_blank" rel="noopener">
-              Official Portal
+            <a class="btn btn-secondary btn-lg" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>Launch Darknet X Web</span>
             </a>
           </div>
-          <div class="hero-meta">
-            <span>✅ 100% Free &amp; Ad-Free Direct HD</span>
-            <span>📺 Native Smart TV ExoPlayer</span>
-            <span>📱 Android 7.0+ &amp; All Browsers</span>
+
+          <div class="hero-trust">
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Signed &amp; SHA-256 Verified
+            </span>
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+              Native Android TV &amp; Google TV
+            </span>
+            <span class="trust-item">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              720p+ Direct HD Priority
+            </span>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <img class="banner" src="assets/splash_christmas_landscape.jpg" alt="SHOWBOX Holiday Cinema Edition" />
-          <div class="hero-visual-overlay">
-            <div class="hero-app-badge">
-              <img src="assets/showbox_app_icon_christmas.png" alt="SHOWBOX Christmas App Icon" />
+        <div class="hero-card">
+          <div class="hero-media">
+            <img src="assets/splash_christmas_landscape.jpg" alt="SHOWBOX Seasonal Cinema Showcase" />
+          </div>
+          <div class="hero-card-footer">
+            <div class="app-identity">
+              <img src="assets/showbox_app_icon_christmas.png" alt="SHOWBOX App Icon" />
               <div>
-                <div style="font-weight:800;font-size:15px;">SHOWBOX v1.3.66</div>
-                <div style="font-size:12px;color:#fde68a;">Build 94 · Phone, Tablet &amp; Smart TV</div>
+                <div class="app-identity-title">SHOWBOX Universal Package</div>
+                <div class="app-identity-meta">v1.3.66 (Build 94) &middot; 33.5 MB &middot; Android 7.0+</div>
               </div>
             </div>
-            <span style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(52,211,153,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.4);">
-              Verified SHA-256
+            <span class="verified-badge">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Official
             </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Two Platforms Overview -->
-    <section id="platforms">
+    <!-- Platforms -->
+    <section id="platforms" class="block">
       <div class="container">
-        <div class="section-head">
-          <h2>Two Ways to Watch. One Seamless Experience.</h2>
-          <p>Install the native SHOWBOX Android &amp; Smart TV app for maximum speed and offline downloads, or stream immediately on any device with Darknet X Web.</p>
+        <div class="section-header">
+          <div class="section-kicker">Ecosystem</div>
+          <h2>Two Platforms, One Unified Library</h2>
+          <p>Install the native SHOWBOX application on Android mobile and television devices, or stream immediately in any browser through Darknet X Web.</p>
         </div>
 
         <div class="platform-grid">
-          <div class="card card-featured">
+          <article class="surface-card">
             <div>
-              <span class="card-tag tag-red">📱 Android Phone · Tablet · Smart TV</span>
-              <h3>SHOWBOX Android &amp; TV App</h3>
+              <div class="card-icon-wrap accent">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <h3>SHOWBOX for Android &amp; Smart TV</h3>
               <p class="lead">
-                Purpose-built Kotlin &amp; Jetpack Compose app featuring hardware-accelerated Media3 ExoPlayer, direct-segment CDN streaming, and a dedicated Android TV / Google TV experience.
+                Native Kotlin and Media3 ExoPlayer client engineered for low-latency playback, minimal memory footprint on Smart TVs, and encrypted offline downloads.
               </p>
-              <ul class="check-list">
-                <li><strong>Smart TV Native ExoPlayer:</strong> Bypasses heavy WebView on Android TV &amp; Google TV (~70% less RAM, instant D-pad remote control).</li>
-                <li><strong>Strict 720p+ Ad-Free Direct HD:</strong> Pulls 720p, 1080p &amp; 4K streams directly from upstream CDNs with automatic proxy failover.</li>
-                <li><strong>Offline Downloads &amp; Subtitles:</strong> Save movies &amp; episodes locally with multi-language subtitles and zero-lag playback.</li>
-                <li><strong>Watch Party, AI Box &amp; Multi-Profiles:</strong> Sync watch sessions with friends, ask AI Box for picks, and switch family profiles.</li>
+              <ul class="spec-list">
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Hardware ExoPlayer on Smart TV:</strong> Bypasses heavy browser rendering on Android TV and Google TV for smooth D-pad control.</span>
+                </li>
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Direct-Segment CDN Streaming:</strong> Pulls 720p, 1080p, and 4K video directly from upstream CDNs with automatic failover.</span>
+                </li>
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Offline Cinema Vault:</strong> Save full movies and episodes locally with verified container integrity and subtitle support.</span>
+                </li>
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Multi-Profile &amp; Watch Party:</strong> Separate family watchlists, synchronized group viewing, and built-in AI discovery.</span>
+                </li>
               </ul>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a class="btn btn-primary" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">Download Latest APK</a>
-              <a class="btn btn-ghost" href="https://showbox.darknet.com.ng/downloads/showbox-v1.3.66.apk">Direct v1.3.66 Mirror</a>
-            </div>
-          </div>
 
-          <div class="card">
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Latest APK
+              </a>
+              <a class="btn btn-secondary" href="https://showbox.darknet.com.ng/" target="_blank" rel="noopener">
+                Official Portal
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card">
             <div>
-              <span class="card-tag tag-cyan">🌐 Zero-Install Streaming Web App</span>
-              <h3>Darknet X Website</h3>
+              <div class="card-icon-wrap">
+                <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <h3>Darknet X Web Portal</h3>
               <p class="lead">
-                Our ultra-fast Nuxt 3 web portal at <strong>www.darknet.com.ng</strong> — open in Chrome, Safari, Edge, iOS, macOS, Windows, or Smart TV browsers with zero installation required.
+                Zero-installation streaming web platform at <strong>www.darknet.com.ng</strong>, optimized for desktop browsers, iOS Safari, mobile Chrome, and Smart TV browsers.
               </p>
-              <ul class="check-list">
-                <li><strong>Instant Browser Playback:</strong> Ad-free Direct HLS &amp; MP4 streaming with <code>Auto (720p+)</code> quality lock and clean subtitles.</li>
-                <li><strong>Smart TV &amp; Remote Ready:</strong> Built-in D-pad spatial navigation, clean fullscreen exit to server bar, and hardware-native audio.</li>
-                <li><strong>Full Movies, TV Series &amp; Live TV:</strong> Explore trending hits, studio collections (Netflix, HBO, Disney+, A24, Marvel), and live channels.</li>
-                <li><strong>Account &amp; Watchlist Sync:</strong> Sign in with your SHOWBOX account to carry your watchlist and watch progress across web and mobile.</li>
+              <ul class="spec-list">
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Instant Ad-Free Playback:</strong> Direct HLS and MP4 delivery enforcing 720p+ automatic quality selection and clean subtitles.</span>
+                </li>
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Smart TV Spatial Navigation:</strong> Keyboard and remote D-pad navigation with clean fullscreen exit and hardware-native audio.</span>
+                </li>
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Complete Catalog &amp; Live TV:</strong> Trending cinema, television series, curated studio hubs, and live broadcast channels.</span>
+                </li>
+                <li>
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Cross-Device Account Sync:</strong> Sign in with your SHOWBOX credentials to synchronize watchlists and resume points.</span>
+                </li>
               </ul>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a class="btn btn-gold" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">Launch Darknet X Web</a>
-              <a class="btn btn-ghost" href="https://www.darknet.com.ng/movies" target="_blank" rel="noopener">Browse Movies</a>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Open Darknet X Web
+              </a>
+              <a class="btn btn-secondary" href="https://www.darknet.com.ng/movies" target="_blank" rel="noopener">
+                Browse Catalog
+              </a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Architecture</div>
+          <h2>Engineered for Reliability &amp; Picture Quality</h2>
+          <p>Every layer of the streaming pipeline is tuned for fast startup times, clean video delivery, and smooth operation across low-memory hardware.</p>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-icon">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+            </div>
+            <h4>Strict 720p+ HD Selection</h4>
+            <p>Stream resolution scoring and HLS master variant ordering consistently prioritize 720p, 1080p, and 4K English streams over standard definition.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon">
+              <svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h4>Direct CDN Delivery</h4>
+            <p>Direct upstream segment streaming and HTTP 206 byte-range MP4 seeking eliminate proxy congestion and provide near-instant timeline scrubbing.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            </div>
+            <h4>Dedicated Smart TV Mode</h4>
+            <p>Automatic TV detection routes Android TV and Google TV devices straight into hardware ExoPlayer with tuned buffers and remote-first controls.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Multi-Server Direct Failover</h4>
+            <p>Parallel upstream extraction automatically switches between direct ad-free mirrors so playback remains uninterrupted during provider maintenance.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h4>Verified Offline Downloads</h4>
+            <p>Download movies and episodes directly to device storage with automated media container checks for reliable offline viewing.</p>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-icon">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h4>Seasonal Themes Without Overhead</h4>
+            <p>Remotely managed seasonal branding and subtle ambient overlays that automatically suspend during fullscreen playback to preserve frame rate.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features -->
-    <section id="features">
+    <!-- Download & Verification -->
+    <section id="download" class="block">
       <div class="container">
-        <div class="section-head">
-          <h2>Built for Speed, Quality &amp; Every Screen</h2>
-          <p>Engineered to feel fast even on budget Android TVs and mobile connections.</p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feat-box">
-            <span class="feat-icon">🎬</span>
-            <h4>Guaranteed 720p+ HD Priority</h4>
-            <p>Smart stream scoring and HLS variant ordering strictly prioritize 720p, 1080p, and 4K English ad-free sources ahead of low-resolution streams.</p>
-          </div>
-          <div class="feat-box">
-            <span class="feat-icon">⚡</span>
-            <h4>Direct-Segment CDN Streaming</h4>
-            <p>Direct upstream segment &amp; HTTP 206 byte-range MP4 delivery unlocks sub-second seeking and eliminates shared proxy bottlenecks.</p>
-          </div>
-          <div class="feat-box">
-            <span class="feat-icon">📺</span>
-            <h4>True Smart TV D-Pad Ergonomics</h4>
-            <p>Hardware ExoPlayer on Android TV, instant +10s/-10s remote seeking, auto-hiding HUD, and zero focus traps on TV remotes.</p>
-          </div>
-          <div class="feat-box">
-            <span class="feat-icon">🛡️</span>
-            <h4>Ad-Free Direct Failover</h4>
-            <p>Multi-server VidStuck &amp; CineSrc direct extraction with automatic failover so titles keep playing cleanly without intrusive pop-ups.</p>
-          </div>
-          <div class="feat-box">
-            <span class="feat-icon">🎄</span>
-            <h4>Holiday Cinema Edition</h4>
-            <p>Festive snowfall, Edison string lights, custom Christmas icon &amp; movie splash — smoothly paused during fullscreen playback and remote-controlled.</p>
-          </div>
-          <div class="feat-box">
-            <span class="feat-icon">⬇️</span>
-            <h4>Offline Cinema Vault</h4>
-            <p>Download movies and series directly inside SHOWBOX with automatic container integrity checks for smooth offline viewing anywhere.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Download & Verification Panel -->
-    <section id="download">
-      <div class="container">
-        <div class="dl-panel">
-          <div class="dl-grid">
+        <div class="download-shell">
+          <div class="download-grid">
             <div>
-              <span class="card-tag tag-red">🚀 Official Production Release</span>
-              <h2 style="font-size:1.9rem;font-weight:900;margin-bottom:8px;">Download SHOWBOX v1.3.66</h2>
-              <p style="color:#cbd5e1;font-size:14.5px;">
-                Universal signed APK supporting Android Phones, Tablets, Android TV, Google TV Streamer, and Fire TV devices.
+              <div class="section-kicker">Official Distribution</div>
+              <h2 style="font-size:1.85rem;font-weight:800;letter-spacing:-0.025em;margin-bottom:10px;">
+                Download SHOWBOX for Android &amp; TV
+              </h2>
+              <p style="font-size:14.5px;color:var(--muted);">
+                Distributed directly from our official production servers with cryptographic SHA-256 verification and seamless in-app update checks.
               </p>
 
-              <div class="specs-row">
-                <div class="spec-pill"><small>Version</small><strong>v1.3.66 (Build 94)</strong></div>
-                <div class="spec-pill"><small>APK Size</small><strong>33.5 MB</strong></div>
-                <div class="spec-pill"><small>Android OS</small><strong>Android 7.0+</strong></div>
-                <div class="spec-pill"><small>Edition</small><strong>Holiday Cinema</strong></div>
+              <div class="meta-table">
+                <div class="meta-cell">
+                  <span>Version</span>
+                  <strong>v1.3.66 (94)</strong>
+                </div>
+                <div class="meta-cell">
+                  <span>Package Size</span>
+                  <strong>33.5 MB</strong>
+                </div>
+                <div class="meta-cell">
+                  <span>Minimum OS</span>
+                  <strong>Android 7.0+</strong>
+                </div>
+                <div class="meta-cell">
+                  <span>Architecture</span>
+                  <strong>Universal APK</strong>
+                </div>
               </div>
 
-              <div class="sha-box">
-                <span id="sha-value">SHA-256: 5c6478e3a5086ea0c09976939c9c36769df05fb9bdb9f6939555af6a67af7f16</span>
-                <button type="button" class="copy-btn" onclick="copySha()">Copy</button>
+              <div class="checksum-row">
+                <div>
+                  <span class="checksum-label">SHA-256</span>
+                  <span>5c6478e3a5086ea0c09976939c9c36769df05fb9bdb9f6939555af6a67af7f16</span>
+                </div>
+                <button type="button" class="copy-btn" id="copy-sha-btn" onclick="copySha()">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
               </div>
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <a class="btn btn-primary" style="padding:15px 22px;font-size:15px;" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">
-                ⬇️ Download SHOWBOX Latest APK
+            <div class="download-stack">
+              <a class="btn btn-primary btn-lg" href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Latest APK</span>
               </a>
-              <a class="btn btn-ghost" href="https://showbox.darknet.com.ng/downloads/showbox-v1.3.66.apk">
-                📦 Direct v1.3.66 Mirror
+              <a class="btn btn-secondary btn-lg" href="https://showbox.darknet.com.ng/downloads/showbox-v1.3.66.apk">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                <span>Direct v1.3.66 Mirror</span>
               </a>
-              <a class="btn btn-gold" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">
-                🌐 Watch Instantly on Darknet X Web
+              <a class="btn btn-secondary btn-lg" href="https://www.darknet.com.ng/" target="_blank" rel="noopener">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Stream on Darknet X Web</span>
               </a>
-              <p style="font-size:12px;color:var(--muted);text-align:center;">
-                Looking for release logs? View <a href="https://github.com/Majortwild/darknet-movies" style="color:#fde68a;">Darknet Movies GitHub</a> on GitHub.
+              <p class="download-note">
+                Hosted exclusively on official Darknet servers.
               </p>
             </div>
           </div>
@@ -777,146 +1026,64 @@
       </div>
     </section>
 
-    <!-- Install Guide -->
-    <section id="install">
+    <!-- Installation Guide -->
+    <section id="setup" class="block" style="border-bottom:none;">
       <div class="container">
-        <div class="section-head">
-          <h2>How to Install in 60 Seconds</h2>
-          <p>Works effortlessly on Android smartphones, tablets, Android TV boxes, and Google TV.</p>
+        <div class="section-header">
+          <div class="section-kicker">Installation</div>
+          <h2>Quick Setup for Mobile &amp; Smart TV</h2>
+          <p>Install the signed package in under a minute on any compatible Android device.</p>
         </div>
 
         <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h4 style="margin-bottom:6px;">Download the Official APK</h4>
-            <p style="font-size:13.5px;color:var(--muted);">Tap <strong>Download SHOWBOX Latest APK</strong> above (or enter <code>showbox.darknet.com.ng/download</code> inside the <em>Downloader</em> app on Android TV / Fire TV).</p>
+          <div class="step-item">
+            <div class="step-index">01</div>
+            <h4>Retrieve the Signed APK</h4>
+            <p>Select <strong>Download Latest APK</strong> above on your phone or tablet. On Android TV or Fire TV, enter <code>showbox.darknet.com.ng/download</code> inside the Downloader app.</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h4 style="margin-bottom:6px;">Allow Unknown Apps Once</h4>
-            <p style="font-size:13.5px;color:var(--muted);">When prompted by Android, tap <strong>Settings → Allow from this source</strong> so Android can install the signed SHOWBOX release package.</p>
+          <div class="step-item">
+            <div class="step-index">02</div>
+            <h4>Authorize Installation</h4>
+            <p>Open the downloaded package. If prompted by Android security settings, enable <strong>Install unknown apps</strong> for your browser or Downloader application.</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h4 style="margin-bottom:6px;">Open &amp; Stream in HD</h4>
-            <p style="font-size:13.5px;color:var(--muted);">Launch SHOWBOX, pick your profile, and enjoy ad-free 720p/1080p/4K movies, series, and Live TV — with built-in in-app updates for every future release.</p>
+          <div class="step-item">
+            <div class="step-index">03</div>
+            <h4>Launch &amp; Sign In</h4>
+            <p>Open SHOWBOX, select your profile, and start streaming in HD and 4K. Future updates are delivered directly through the built-in updater.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Floating Santa Gift Bag Toggle -->
-  <button id="gh-gift-btn" type="button" title="Toggle Holiday Snow Effect" aria-label="Toggle Holiday Snow Effect">
-    <img src="assets/santa_gift_bag.png" alt="Santa Gift Bag" />
-  </button>
-
   <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="https://www.darknet.com.ng/" target="_blank" rel="noopener">Darknet X Website</a>
-        <a href="https://showbox.darknet.com.ng/" target="_blank" rel="noopener">SHOWBOX Official Portal</a>
-        <a href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">Direct APK Download</a>
-        <a href="https://github.com/Majortwild/darknet-movies" target="_blank" rel="noopener">GitHub Repository</a>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Darknet Movies &middot; SHOWBOX &amp; Darknet X</div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://www.darknet.com.ng/" target="_blank" rel="noopener">Darknet X Web</a>
+        <a href="https://showbox.darknet.com.ng/" target="_blank" rel="noopener">SHOWBOX Portal</a>
+        <a href="https://showbox.darknet.com.ng/downloads/showbox-latest.apk">Direct APK</a>
         <a href="https://showbox.darknet.com.ng/support" target="_blank" rel="noopener">Support</a>
+        <a href="https://showbox.darknet.com.ng/privacy-policy" target="_blank" rel="noopener">Privacy</a>
         <a href="https://showbox.darknet.com.ng/dmca" target="_blank" rel="noopener">DMCA</a>
-      </div>
-      <p>&copy; 2026 SHOWBOX &amp; Darknet X. Built for high-speed ad-free entertainment across mobile, desktop &amp; Smart TV.</p>
+      </nav>
     </div>
   </footer>
 
   <script>
     function copySha() {
       const sha = '5c6478e3a5086ea0c09976939c9c36769df05fb9bdb9f6939555af6a67af7f16';
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(sha).then(() => {
-          const btn = document.querySelector('.copy-btn');
-          if (btn) { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1800); }
-        });
-      }
-    }
-
-    (function () {
-      let snowActive = true;
-      const canvas = document.getElementById('gh-snow-canvas');
-      const garland = document.getElementById('gh-garland');
-      const giftBtn = document.getElementById('gh-gift-btn');
-
-      // Render top Edison fairy lights garland
-      function renderGarland() {
-        const n = window.innerWidth < 640 ? 11 : 22;
-        const step = 1200 / n;
-        let path = 'M0,4';
-        let bulbs = '';
-        const cols = ['#FFE082', '#FFB74D', '#F87171', '#FFF59D', '#34D399'];
-        for (let i = 0; i < n; i++) {
-          const xm = i * step + step * 0.5;
-          const x2 = (i + 1) * step;
-          path += ` Q${xm.toFixed(1)},14 ${x2.toFixed(1)},4`;
-          bulbs += `<g class="gh-bulb"><rect x="${(xm - 2).toFixed(1)}" y="9" width="4" height="4" rx="1" fill="#475569"/><ellipse cx="${xm.toFixed(1)}" cy="17" rx="4" ry="5.4" fill="${cols[i % cols.length]}"/><ellipse cx="${xm.toFixed(1)}" cy="15.8" rx="1.4" ry="2" fill="#fff" opacity="0.65"/></g>`;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(sha).then(function () {
+        const btn = document.getElementById('copy-sha-btn');
+        if (!btn) return;
+        const label = btn.querySelector('span');
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(function () { label.textContent = 'Copy'; }, 1800);
         }
-        garland.innerHTML = `<svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="rgba(255,215,130,0.45)" stroke-width="1.5"/>${bulbs}</svg>`;
-      }
-      renderGarland();
-
-      // Lightweight parallax snow canvas
-      const ctx = canvas.getContext('2d', { alpha: true });
-      let w = 0, h = 0, flakes = [];
-      function spawn(randomY) {
-        const gold = Math.random() < 0.16;
-        return {
-          x: Math.random() * w,
-          y: randomY ? Math.random() * h : -10,
-          r: gold ? 1.3 + Math.random() * 1.8 : 1.5 + Math.random() * 2.8,
-          vy: 0.45 + Math.random() * 1.05,
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.35 + Math.random() * 0.55,
-          gold
-        };
-      }
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = w < 768 ? 24 : 46;
-        while (flakes.length < count) flakes.push(spawn(true));
-        if (flakes.length > count) flakes.length = count;
-      }
-      resize();
-      window.addEventListener('resize', () => { resize(); renderGarland(); }, { passive: true });
-
-      let lastTs = 0;
-      function tick(ts) {
-        requestAnimationFrame(tick);
-        if (!snowActive || document.hidden) return;
-        if (ts - lastTs < 25) return;
-        lastTs = ts;
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < flakes.length; i++) {
-          const p = flakes[i];
-          p.phase += 0.015;
-          p.y += p.vy;
-          p.x += Math.sin(p.phase) * 0.4;
-          if (p.y > h + 10) { flakes[i] = spawn(false); continue; }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold
-            ? `rgba(253,224,71,${p.alpha.toFixed(2)})`
-            : `rgba(241,245,249,${p.alpha.toFixed(2)})`;
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(tick);
-
-      giftBtn.addEventListener('click', () => {
-        snowActive = !snowActive;
-        if (!snowActive) ctx.clearRect(0, 0, w, h);
-        garland.style.display = snowActive ? 'block' : 'none';
       });
-    })();
+    }
   </script>
 </body>
 </html>

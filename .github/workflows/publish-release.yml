@@ -1,0 +1,86 @@
+name: Publish Official GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.3.66)"
+        required: true
+        default: "v1.3.66"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve tag and download verified APK
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-${GITHUB_REF_NAME}}"
+          VER="${TAG#v}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          APK_FILE="showbox-${TAG}.apk"
+          echo "APK_FILE=$APK_FILE" >> "$GITHUB_ENV"
+
+          curl -fL \
+            -A "SHOWBOX-Android/${VER} (GitHub-Release-Sync)" \
+            -o "$APK_FILE" \
+            "https://showbox.darknet.com.ng/downloads/${APK_FILE}"
+
+          SIZE=$(stat -c%s "$APK_FILE")
+          SHA=$(sha256sum "$APK_FILE" | awk '{print $1}')
+          echo "APK_SIZE=$SIZE" >> "$GITHUB_ENV"
+          echo "APK_SHA=$SHA" >> "$GITHUB_ENV"
+          echo "Downloaded $APK_FILE ($SIZE bytes, SHA-256: $SHA)"
+
+          if [ "$TAG" = "v1.3.66" ]; then
+            EXPECTED="5c6478e3a5086ea0c09976939c9c36769df05fb9bdb9f6939555af6a67af7f16"
+            if [ "$SHA" != "$EXPECTED" ]; then
+              echo "SHA-256 mismatch! Got $SHA, expected $EXPECTED"
+              exit 1
+            fi
+          fi
+
+      - name: Publish GitHub Release with APK Asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > release_notes.md <<EOF
+          ### SHOWBOX ${TAG} (Build 94) — Android Phone, Tablet & Smart TV
+
+          Official universal signed APK for Android 7.0+, Android TV, Google TV, and Fire TV devices.
+
+          **Highlights**
+          - Native Hardware ExoPlayer routing on Smart TVs (smooth D-pad navigation, ~70% lower memory usage)
+          - Strict 720p, 1080p & 4K ad-free direct CDN streaming with automatic multi-server failover
+          - Seasonal Holiday Cinema branding, portrait/landscape splash screens, and ambient overlays (automatically paused during fullscreen video playback and remotely toggleable)
+          - Verified offline downloads, multi-language subtitles, Watch Party, and multi-profile sync
+
+          **Package Verification**
+          - **File:** \`${APK_FILE}\`
+          - **Size:** \`${APK_SIZE}\` bytes
+          - **SHA-256:** \`${APK_SHA}\`
+          - **Darknet X Web Portal:** https://www.darknet.com.ng/
+          - **Official Showcase Page:** https://majortwild.github.io/darknet-movies/
+          - **Direct Server Mirror:** https://showbox.darknet.com.ng/downloads/showbox-latest.apk
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+            gh release edit "$TAG" --title "SHOWBOX ${TAG} (Build 94) — Official Release" --notes-file release_notes.md --latest
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --title "SHOWBOX ${TAG} (Build 94) — Official Release" \
+              --notes-file release_notes.md \
+              --latest
+          fi

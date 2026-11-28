@@ -26,9 +26,10 @@ Official public information page for **Darknet Movies**, featuring the **SHOWBOX
 
 | Field | Value |
 | :--- | :--- |
-| Current Version | `v1.3.66` (Build `94`) |
+| Current Version | `v1.3.67` (Build `95`) |
 | Direct APK Download | https://showbox.darknet.com.ng/downloads/showbox-latest.apk |
-| GitHub Release | https://github.com/Majortwild/darknet-movies/releases/latest |
-| Package Size | `35,158,441` bytes (`33.53 MB`) |
-| SHA-256 Checksum | `5c6478e3a5086ea0c09976939c9c36769df05fb9bdb9f6939555af6a67af7f16` |
+| GitHub Release APK | https://github.com/Majortwild/darknet-movies/releases/download/v1.3.67/showbox-v1.3.67.apk |
+| GitHub Release Notes | https://github.com/Majortwild/darknet-movies/releases/latest |
+| Package Size | `35,161,977` bytes (`33.53 MB`) |
+| SHA-256 Checksum | `bdadebf640ce58fd658448e021fa9b4afca094e469a42776ae208f92567bf8ef` |
 | Compatibility | Android `7.0+` (Mobile, Tablet, Android TV, Google TV, Fire TV) |

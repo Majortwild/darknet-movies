@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.3.66)"
+        description: "Release tag (e.g. v1.3.67)"
         required: true
-        default: "v1.3.66"
+        default: "v1.3.67"
 
 permissions:
   contents: write
@@ -43,8 +43,8 @@ jobs:
           echo "APK_SHA=$SHA" >> "$GITHUB_ENV"
           echo "Downloaded $APK_FILE ($SIZE bytes, SHA-256: $SHA)"
 
-          if [ "$TAG" = "v1.3.66" ]; then
-            EXPECTED="5c6478e3a5086ea0c09976939c9c36769df05fb9bdb9f6939555af6a67af7f16"
+          if [ "$TAG" = "v1.3.67" ]; then
+            EXPECTED="bdadebf640ce58fd658448e021fa9b4afca094e469a42776ae208f92567bf8ef"
             if [ "$SHA" != "$EXPECTED" ]; then
               echo "SHA-256 mismatch! Got $SHA, expected $EXPECTED"
               exit 1
@@ -56,31 +56,32 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cat > release_notes.md <<EOF
-          ### SHOWBOX ${TAG} (Build 94) — Android Phone, Tablet & Smart TV
+          ### SHOWBOX ${TAG} (Build 95) — Android Phone, Tablet & Smart TV
 
-          Official universal signed APK for Android 7.0+, Android TV, Google TV, and Fire TV devices.
+          **Download the Android APK directly (do not download GitHub's automatic source code zip):**
+          - **Direct GitHub APK Asset:** [\`${APK_FILE}\`](https://github.com/Majortwild/darknet-movies/releases/download/${TAG}/${APK_FILE})
+          - **Official Server Mirror:** https://showbox.darknet.com.ng/downloads/showbox-latest.apk
 
-          **Highlights**
-          - Native Hardware ExoPlayer routing on Smart TVs (smooth D-pad navigation, ~70% lower memory usage)
-          - Strict 720p, 1080p & 4K ad-free direct CDN streaming with automatic multi-server failover
-          - Seasonal Holiday Cinema branding, portrait/landscape splash screens, and ambient overlays (automatically paused during fullscreen video playback and remotely toggleable)
-          - Verified offline downloads, multi-language subtitles, Watch Party, and multi-profile sync
+          **Release Highlights**
+          - **Zero-Lag Smart TV Overhaul:** Disabled continuous snow/animation loops on Smart TVs, added global RGB_565 TMDB artwork downscaling, zero-relayout GPU focus rings, and zero-recomposition fullscreen playback
+          - **Strict 720p–1080p HD Stream Priority:** Real HLS manifest resolution inspection ranks genuine 1080p and 720p HD strictly above SD/CAM sources and strips <720p variants whenever HD is available (falling back gracefully only if a title is not yet out in HD)
+          - **Smoother Smart TV Buffering & Audio:** 64KB ExoPlayer segment allocator with safe 24MB TV RAM cap, 3.8–5.5 Mbps initial HD bitrate lock, and native hardware audio passthrough
+          - **Darknet X Smart TV Web Speed:** Cached spatial D-pad navigation (~3ms key latency), zero snow canvas on TVs, and w185 TV poster optimization
 
-          **Package Verification**
-          - **File:** \`${APK_FILE}\`
-          - **Size:** \`${APK_SIZE}\` bytes
+          **APK Integrity & Links**
+          - **Package File:** \`${APK_FILE}\` (Android APK)
+          - **Exact Size:** \`${APK_SIZE}\` bytes
           - **SHA-256:** \`${APK_SHA}\`
           - **Darknet X Web Portal:** https://www.darknet.com.ng/
           - **Official Showcase Page:** https://majortwild.github.io/darknet-movies/
-          - **Direct Server Mirror:** https://showbox.darknet.com.ng/downloads/showbox-latest.apk
           EOF
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK_FILE" --clobber
-            gh release edit "$TAG" --title "SHOWBOX ${TAG} (Build 94) — Official Release" --notes-file release_notes.md --latest
+            gh release upload "$TAG" "$APK_FILE#SHOWBOX ${TAG} Universal Android & TV APK (${APK_FILE})" --clobber
+            gh release edit "$TAG" --title "SHOWBOX ${TAG} (Build 95) — Smart TV & HD Release (APK)" --notes-file release_notes.md --latest
           else
-            gh release create "$TAG" "$APK_FILE" \
-              --title "SHOWBOX ${TAG} (Build 94) — Official Release" \
+            gh release create "$TAG" "${APK_FILE}#SHOWBOX ${TAG} Universal Android & TV APK (${APK_FILE})" \
+              --title "SHOWBOX ${TAG} (Build 95) — Smart TV & HD Release (APK)" \
               --notes-file release_notes.md \
               --latest
           fi

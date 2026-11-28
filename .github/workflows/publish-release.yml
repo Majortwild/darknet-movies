@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.3.67)"
+        description: "Release tag (e.g. v1.3.68)"
         required: true
-        default: "v1.3.67"
+        default: "v1.3.68"
 
 permissions:
   contents: write
@@ -43,8 +43,8 @@ jobs:
           echo "APK_SHA=$SHA" >> "$GITHUB_ENV"
           echo "Downloaded $APK_FILE ($SIZE bytes, SHA-256: $SHA)"
 
-          if [ "$TAG" = "v1.3.67" ]; then
-            EXPECTED="bdadebf640ce58fd658448e021fa9b4afca094e469a42776ae208f92567bf8ef"
+          if [ "$TAG" = "v1.3.68" ]; then
+            EXPECTED="b6d8ef1b5ecedf5ebd742bed57a3a8308df860258ca3cfcd73c2f8dc36114f77"
             if [ "$SHA" != "$EXPECTED" ]; then
               echo "SHA-256 mismatch! Got $SHA, expected $EXPECTED"
               exit 1
@@ -56,17 +56,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cat > release_notes.md <<EOF
-          ### SHOWBOX ${TAG} (Build 95) — Android Phone, Tablet & Smart TV
+          ### SHOWBOX ${TAG} (Build 96) — Android Phone, Tablet & Smart TV
 
           **Download the Android APK directly (do not download GitHub's automatic source code zip):**
           - **Direct GitHub APK Asset:** [\`${APK_FILE}\`](https://github.com/Majortwild/darknet-movies/releases/download/${TAG}/${APK_FILE})
           - **Official Server Mirror:** https://showbox.darknet.com.ng/downloads/showbox-latest.apk
 
           **Release Highlights**
-          - **Zero-Lag Smart TV Overhaul:** Disabled continuous snow/animation loops on Smart TVs, added global RGB_565 TMDB artwork downscaling, zero-relayout GPU focus rings, and zero-recomposition fullscreen playback
-          - **Strict 720p–1080p HD Stream Priority:** Real HLS manifest resolution inspection ranks genuine 1080p and 720p HD strictly above SD/CAM sources and strips <720p variants whenever HD is available (falling back gracefully only if a title is not yet out in HD)
-          - **Smoother Smart TV Buffering & Audio:** 64KB ExoPlayer segment allocator with safe 24MB TV RAM cap, 3.8–5.5 Mbps initial HD bitrate lock, and native hardware audio passthrough
-          - **Darknet X Smart TV Web Speed:** Cached spatial D-pad navigation (~3ms key latency), zero snow canvas on TVs, and w185 TV poster optimization
+          - **Rock-Solid Seeking (No More 0:00 Resets):** Fixed series and movie streams restarting from 0:00 on seek with active seek-to-0 self-heal, extended 6s seek guards, cross-failover timestamp preservation, and elimination of dual-connection scrub throttling
+          - **Reliable Resume Every Time:** Fixed long-episode (>45m) resume wipe bug, enforced STATE_READY / loadedmetadata resume verification, added HLS startPosition resume, and resolved cross-series episode progress ID collisions
+          - **Complete VOD HLS Playlists:** Fixed backend parallel-resolver playlist truncation and injected #EXT-X-PLAYLIST-TYPE:VOD across all complete VOD playlists
+          - **Includes All v1.3.67 Upgrades:** Zero-lag Smart TV optimization and strict 720p–1080p HD stream prioritization
 
           **APK Integrity & Links**
           - **Package File:** \`${APK_FILE}\` (Android APK)
@@ -78,10 +78,10 @@ jobs:
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK_FILE#SHOWBOX ${TAG} Universal Android & TV APK (${APK_FILE})" --clobber
-            gh release edit "$TAG" --title "SHOWBOX ${TAG} (Build 95) — Smart TV & HD Release (APK)" --notes-file release_notes.md --latest
+            gh release edit "$TAG" --title "SHOWBOX ${TAG} (Build 96) — Instant Resume & Seeking Release (APK)" --notes-file release_notes.md --latest
           else
             gh release create "$TAG" "${APK_FILE}#SHOWBOX ${TAG} Universal Android & TV APK (${APK_FILE})" \
-              --title "SHOWBOX ${TAG} (Build 95) — Smart TV & HD Release (APK)" \
+              --title "SHOWBOX ${TAG} (Build 96) — Instant Resume & Seeking Release (APK)" \
               --notes-file release_notes.md \
               --latest
           fi
